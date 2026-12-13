@@ -8,6 +8,8 @@ pub mod dpb;
 pub mod emulator;
 pub mod io;
 pub mod program;
+#[cfg(feature = "wasm")]
+pub mod wasm;
 
 // Re-export the main components
 pub use bus::ImsaiBus;

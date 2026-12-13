@@ -18,8 +18,7 @@ impl DiskImage {
         }
     }
 
-    pub fn load(path: &std::path::Path) -> Result<Self, String> {
-        let data = std::fs::read(path).map_err(|e| format!("Failed to read disk image: {}", e))?;
+    pub fn from_bytes(data: Vec<u8>) -> Result<Self, String> {
         if data.len() != DISK_SIZE {
             return Err(format!(
                 "Disk image size mismatch: expected {} bytes, got {}",
@@ -32,6 +31,11 @@ impl DiskImage {
             write_protected: false,
             dirty: false,
         })
+    }
+
+    pub fn load(path: &std::path::Path) -> Result<Self, String> {
+        let data = std::fs::read(path).map_err(|e| format!("Failed to read disk image: {}", e))?;
+        Self::from_bytes(data)
     }
 
     pub fn save(&mut self, path: &std::path::Path) -> Result<(), String> {

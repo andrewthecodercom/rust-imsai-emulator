@@ -16,6 +16,15 @@ impl TarbellCard {
         self.fdc.insert_disk(drive, disk)
     }
 
+    pub fn insert_disk_bytes(&mut self, drive: usize, data: Vec<u8>) -> Result<(), String> {
+        let disk = DiskImage::from_bytes(data)?;
+        self.fdc.insert_disk(drive, disk)
+    }
+
+    pub fn eject_disk(&mut self, drive: usize) -> bool {
+        self.fdc.eject_disk(drive).is_some()
+    }
+
     pub fn insert_blank_disk(&mut self, drive: usize) -> Result<(), String> {
         self.fdc.insert_blank_disk(drive)
     }

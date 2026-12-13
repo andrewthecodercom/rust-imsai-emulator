@@ -6,6 +6,7 @@ edition = "2021"
 [lib]
 name = "rust_imsai_emulator"
 path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
 doctest = false
 
 # Front panel GUI (raylib). raylib is an optional dep gated behind the `gui`
@@ -20,9 +21,10 @@ required-features = ["gui"]
 [features]
 default = ["gui"]
 gui = ["dep:raylib"]
+wasm = []
 
 [dependencies]
-intel8080 = { git = "https://github.com/andrewthecodertx/rust-intel8080-emulator", rev = "aaea08fdeba555df4387e6944bdfa48946cf490f" }
+intel8080 = { git = "https://github.com/andrewthecodercom/rust-intel8080-emulator", rev = "aaea08fdeba555df4387e6944bdfa48946cf490f" }
 raylib = { version = "5.5.1", optional = true }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

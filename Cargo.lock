@@ -103,7 +103,7 @@ checksum = "e4eba85ea1d0a966a983acd07deee566e67395d2d96b6fb39e62b5a833f1eb0b"
 [[package]]
 name = "intel8080"
 version = "0.1.0"
-source = "git+https://github.com/andrewthecodertx/rust-intel8080-emulator?rev=aaea08fdeba555df4387e6944bdfa48946cf490f#aaea08fdeba555df4387e6944bdfa48946cf490f"
+source = "git+https://github.com/andrewthecodercom/rust-intel8080-emulator?rev=aaea08fdeba555df4387e6944bdfa48946cf490f#aaea08fdeba555df4387e6944bdfa48946cf490f"
 
 [[package]]
 name = "itertools"
